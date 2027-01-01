@@ -57,15 +57,19 @@ header{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:
 .marca{font:30px/1 "ISerif",serif;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;min-height:44px}nav{display:flex;gap:30px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:.35em}
 
 /* palco: o mesmo olho no mesmo sitio; a palpebra fecha e abre com outras pestanas */
-.palco{position:relative;--ix:65vw;--iy:45vh;--w:min(138vw,232vh)}
+.palco{position:relative;--ix:68vw;--iy:45vh;--f:1}@media(max-resolution:1.4dppx){.palco{--f:1.3}}
 .olho{position:relative;min-height:100vh;overflow:clip}
-.olho img{position:absolute;max-width:none;width:var(--w);height:auto;left:calc(var(--ix) - var(--w)*.5);top:calc(var(--iy) - var(--w)*.35)}
+/* tamanho real: 2 pixels da fotografia por pixel de ecra, nunca ampliada */
+.olho img{position:absolute;max-width:none;width:var(--w);height:auto}
+.rosto{--w:min(1536px,170vh)}.rosto img{left:max(29vw,100vw - var(--w));top:calc(var(--w)*-.065);-webkit-mask:linear-gradient(90deg,transparent,#000 17%);mask:linear-gradient(90deg,transparent,#000 17%)}
+.jan{--w:min(592px*var(--f),62vw,84vh)}.cap{--w:min(501px*var(--f),54vw,74vh)}.jan img{left:calc(var(--ix) - var(--w)*.5);top:calc(var(--iy) - var(--w)*.57)}.cap img{left:calc(var(--ix) - var(--w)*.45);top:calc(var(--iy) - var(--w)*.63)}.jan .fala::before{display:none}
+html:not(.vivo) .jan img{clip-path:ellipse(45% 31% at 50% 50%)}html:not(.vivo) .cap img{clip-path:ellipse(44% 32% at 45% 66%)}
 .fala{position:relative;z-index:6;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:max(56px,8vh)}
 .fala::before{content:"";position:absolute;z-index:-1;inset:30% 30% 0 0;background:radial-gradient(70% 76% at 20% 82%,rgba(5,5,6,.9),rgba(5,5,6,.62) 45%,rgba(5,5,6,0))}
 .fala h1{font-size:min(11vw,24vh,max(84px,(100vh - 350px)/2.6),190px);max-width:6em}.fala h1 em,.fala h2 em{display:block}.fala h2{font-size:min(13.4vw,29vh,230px)}
 .fala p{font-size:22px;line-height:1.35;max-width:23em;margin:28px 0 28px}.fala h2+p{margin:28px 0 0}.fala .pr{margin:14px 0 0;font-size:20px;color:#e6dcd4}.pr b{font:56px/1 "ISerif",serif;color:#fff;margin-right:14px}
 #neon{display:none}
-.vivo #topo{height:520vh}.vivo .palco{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:clip}
+.vivo #topo{height:400vh}.vivo .palco{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:clip}
 .vivo .olho{position:absolute;inset:0;min-height:0}.vivo .olho picture{position:absolute;inset:0;visibility:hidden}.vivo .olho img{will-change:transform}.vivo .fala{position:absolute;inset:0;min-height:0;visibility:hidden}
 .vivo #neon{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .vivo .olho:first-child picture,.vivo .olho:first-child .fala{visibility:visible}
@@ -110,13 +114,14 @@ footer{position:relative;padding-top:110px;padding-bottom:50px}#fecha{display:no
 .ass{font:min(15.2vw,216px)/.86 "ISerif",serif;letter-spacing:-.045em;white-space:nowrap;margin-left:-.04em}
 footer ul{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:34px}footer li a{display:flex;align-items:center;min-height:44px;text-underline-offset:.25em}.leg{font-size:16px;color:#c9bfb8;max-width:46em;margin-top:16px}
 
-@media(max-width:1100px){:root{--lado:56px}#estilos .cx{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px}.tab li,.tab li{grid-template-columns:1fr 70px 86px}.cab span{width:86px}#formacao .cx{gap:50px;grid-template-columns:280px 1fr}#formacao figure,#formacao img{width:280px}.ela{grid-column:4/13}.palco{--w:min(170vw,200vh);--ix:58vw;--iy:38vh}nav{gap:20px}}
+@media(max-width:1100px){:root{--lado:56px}#estilos .cx{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px}.tab li,.tab li{grid-template-columns:1fr 70px 86px}.cab span{width:86px}#formacao .cx{gap:50px;grid-template-columns:280px 1fr}#formacao figure,#formacao img{width:280px}.ela{grid-column:4/13}.palco{--ix:62vw;--iy:36vh}nav{gap:20px}}
 @media(min-width:761px) and (max-width:1100px){.lami{width:44vw}.sb{width:41vw}.henna{margin-left:0;width:240px}.tab li{grid-template-columns:1fr 76px 104px!important}.cab span{font-size:15px;width:104px}.cab span:first-child{width:76px}.fita{height:58%}}
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.rosto{--w:min(1536px,168vw)}.rosto img{left:calc(54vw - var(--w)*.5);-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}.jan{--ix:60vw;--iy:34vh}}
 @media(max-width:760px){
  :root{--lado:24px}body{font-size:18px}header{padding-block:16px}.marca{font-size:26px}nav a:not(:first-child){display:none}
- .palco{--w:min(216vw,118vh);--ix:50vw;--iy:28vh}.fala{padding-bottom:36px}.fala::before{inset:44% 0 0;background:linear-gradient(rgba(5,5,6,0),rgba(5,5,6,.9) 46%)}
+ .palco{--ix:50vw;--iy:29vh}.rosto{--w:min(200vw,118vh)}.rosto img{left:calc(50vw - var(--w)*.5);-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}.jan{--w:min(592px,92vw,56vh);--ix:46.5vw}.cap{--w:min(501px,92vw,56vh)}.fala{padding-bottom:36px}.fala::before{inset:44% 0 0;background:linear-gradient(rgba(5,5,6,0),rgba(5,5,6,.9) 46%)}
  .fala h1{font-size:min(16.6vw,10vh)}.fala h2{font-size:min(22vw,14vh)}.fala p{font-size:19px;margin:18px 0 22px}.fala h2+p{margin:18px 0 0}.fala .bt{flex:1 1 auto;padding:0 18px}
- .vivo #topo{height:440vh}
+ .vivo #topo{height:340vh}
  #estilos{padding:84px 0 70px}#estilos .cx{display:flex;flex-direction:column;gap:0;align-items:stretch}#estilos h2,.sb h2{font-size:16vw}
  .ver{order:-1;top:0;z-index:4;margin:0 -24px 36px;background:var(--osso)}.ver figure{height:34vh;margin:0 0 0 24px;border-radius:34vw 0 0 34vw/17vh 0 0 17vh}
  .cab{font-size:14px;margin-top:30px}.cab span{width:84px}.cab span:first-child{width:72px}.tab li{grid-template-columns:1fr 56px 84px}.tab li button{font-size:29px;min-height:54px}.tab li b,.tab li i{font-size:23px}.esc{width:100%}
@@ -134,14 +139,12 @@ footer ul{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:34px}footer li a{d
 <header class="cx"><a class="marca" href="#topo">Letycia Tainara</a><nav aria-label="Principal"><a href="#estilos">Estilos e preços</a><a href="#sobrancelhas">Sobrancelhas</a><a href="#letycia">Letycia</a><a href="#formacao">Formação</a></nav></header>
 <main>
 <section id="topo"><div class="palco">
-  <div class="olho"><picture><source media="(max-width:760px)" srcset="assets/img/o-capping-p.webp"><img src="assets/img/o-capping.webp" width="2000" height="1400" alt="Olho com extensão de pestanas Capping 30+, feita pela Letycia" fetchpriority="high"></picture>
+  <div class="olho rosto"><picture><source media="(max-width:760px)" srcset="assets/img/p-rosto-m.webp"><img src="assets/img/p-rosto-1x.webp" srcset="assets/img/p-rosto-1x.webp 1x, assets/img/p-rosto.webp 1.5x" width="3072" height="2800" alt="Cliente da Letycia com extensão de pestanas em volume egípcio" fetchpriority="high"></picture>
     <div class="cx fala"><h1>Extensão de pestanas <em>em Gaia</em></h1><p>Da mais discreta à mais marcante. Trabalho da Letycia, em olhos reais.</p><div class="ac"><a class="bt" href="https://buk.pt/letycia-tainara-lash-gaia/letycia-sousa" target="_blank" rel="noopener">Marcar online</a><a class="bt vaz" href="#estilos">Ver estilos e preços</a></div></div></div>
-  <div class="olho"><picture><source media="(max-width:760px)" srcset="assets/img/o-fio-p.webp"><img src="assets/img/o-fio.webp" width="2000" height="1400" alt="Olho com pestanas fio a fio" loading="lazy"></picture>
+  <div class="olho jan" data-t="24" data-x=".5" data-y=".501"><picture><img src="assets/img/p-fio.webp" width="1185" height="1347" alt="Olho com pestanas fio a fio" loading="lazy"></picture>
     <div class="cx fala"><h2>Fio <em>a fio</em></h2><p>Para quem prefere simplicidade e discrição.</p><p class="pr"><b>35 €</b></p></div></div>
-  <div class="olho"><picture><source media="(max-width:760px)" srcset="assets/img/o-seis-p.webp"><img src="assets/img/o-seis.webp" width="2000" height="1400" alt="Olho com volume 6D" loading="lazy"></picture>
-    <div class="cx fala"><h2>Volume <em>6D</em></h2><p>Muito volume, para um olhar intenso.</p><p class="pr"><b>40 €</b> manutenção 35 €</p></div></div>
-  <div class="olho"><picture><source media="(max-width:760px)" srcset="assets/img/o-kim-p.webp"><img src="assets/img/o-kim.webp" width="2000" height="1400" alt="Olho com o estilo Kim Kardashian, de fios com tamanhos diferentes" loading="lazy"></picture>
-    <div class="cx fala"><h2>Kim <em>Kardashian</em></h2><p>Fios de diferentes tamanhos, com glamour.</p><p class="pr"><b>48 €</b> manutenção 43 €</p></div></div>
+  <div class="olho jan cap" data-t="23" data-x=".45" data-y=".666"><picture><img src="assets/img/p-capping.webp" width="1003" height="949" alt="Olho com extensão de pestanas Capping 30+" loading="lazy"></picture>
+    <div class="cx fala"><h2>Capping <em>30+</em></h2><p>Para quem quer um olhar bem marcante.</p><p class="pr"><b>48 €</b></p></div></div>
   <canvas id="neon" aria-hidden="true"></canvas>
 </div></section>
 
@@ -250,37 +253,37 @@ function mostra(v){if(v===at)return;const a=fo.find(i=>i.dataset.v===v);if(!a)re
 li.forEach(l=>{l.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){preso=performance.now()+1500;mostra(l.dataset.v)}});l.firstElementChild.addEventListener('click',()=>{preso=performance.now()+2500;mostra(l.dataset.v)});l.firstElementChild.addEventListener('focus',()=>{preso=performance.now()+1500;mostra(l.dataset.v)})});mostra('fio');
 if(B.calmo)return;
 document.documentElement.classList.add('vivo');
-const topo=$('#topo'),palco=$('.palco'),ol=$$('.olho').map(e=>({p:e.querySelector('picture'),i:e.querySelector('img'),f:e.querySelector('.fala'),t:e.querySelector('h1,h2')})),K=ol.length,cab=$('header'),nc=$('#neon'),nx=nc.getContext('2d'),fc=$('#fecha'),fx=fc.getContext('2d');
-let W,H,c,r,dp;const TE=16*Math.PI/180,ct=Math.cos(TE),se=Math.sin(TE);
-const mede=()=>{W=palco.clientWidth;H=palco.clientHeight;dp=Math.min(devicePixelRatio||1,1.5);nc.width=W*dp;nc.height=H*dp;const i=ol[0].i,w=i.offsetWidth;c=[i.offsetLeft+w*.5,i.offsetTop+w*.35];r=w*.075;fc.width=fc.clientWidth*dp;fc.height=fc.clientHeight*dp;ant=-1};let ant=-1;
-/* palpebra em coordenadas do olho: o=0 fechada, o=1 aberta para la do ecra */
-const pt=(x,y)=>[c[0]+(x*ct-y*se)*r,c[1]+(x*se+y*ct)*r];
-function forma(o){const g=Math.pow(o,2.4),x0=-3.3-g*15,x1=3.1+g*15,cima=M(1.9,-3.1,S(F(o,0,.45)))-g*30,baixo=M(1.9,2.3,S(F(o,0,.4)))+g*30;return{x0,x1,cima,baixo}}
-function corta(el,o){if(o>=.995){el.style.clipPath='none';return}const q=forma(o),a=pt(q.x0,0),b=pt(q.x1,0),u=pt((q.x0+q.x1)/2,q.cima),d=pt((q.x0+q.x1)/2,q.baixo),n=v=>v.map(k=>k.toFixed(1)).join(' ');el.style.clipPath=`path("M${n(a)} Q${n(u)} ${n(b)} Q${n(d)} ${n(a)}Z")`}
+const topo=$('#topo'),palco=$('.palco'),ol=$$('.olho').map(e=>({e,p:e.querySelector('picture'),i:e.querySelector('img'),f:e.querySelector('.fala'),t:e.querySelector('h1,h2')})),K=ol.length,cab=$('header'),nc=$('#neon'),nx=nc.getContext('2d'),fc=$('#fecha'),fx=fc.getContext('2d');
+let W,H,dp,ant=-1;
+/* cada cena tem a sua palpebra: rosto abre para la do ecra; janela abre ate ao tamanho real da fotografia */
+const mede=()=>{W=palco.clientWidth;H=palco.clientHeight;dp=Math.min(devicePixelRatio||1,2);nc.width=W*dp;nc.height=H*dp;ol.forEach(e=>{const i=e.i,w=i.offsetWidth,h=i.offsetHeight,d=e.e.dataset;e.j=!!d.t;const cel=W<=760,T=(e.j?+d.t:16)*Math.PI/180;e.ct=Math.cos(T);e.se=Math.sin(T);e.c=e.j?[i.offsetLeft+w*d.x,i.offsetTop+h*d.y]:[W*(cel?.5:.68),H*(cel?.3:.45)];e.r=e.j?w*.895/6.4:Math.min(W*(cel?.135:.07),H*.13)});fc.width=fc.clientWidth*dp;fc.height=fc.clientHeight*dp;ant=-1};
+const pte=e=>(x,y)=>[e.c[0]+(x*e.ct-y*e.se)*e.r,e.c[1]+(x*e.se+y*e.ct)*e.r];
+function forma(o,j){if(j){const s=S(o);return{x0:-3.2,x1:3.2,cima:M(1.9,-4.3,s),baixo:M(1.9,3.9,s)}}const g=Math.pow(o,2.4);return{x0:-3.3-g*15,x1:3.1+g*15,cima:M(1.9,-3.1,S(F(o,0,.45)))-g*30,baixo:M(1.9,2.3,S(F(o,0,.4)))+g*30}}
+function corta(e,o){const el=e.p;if(!e.j&&o>=.995){el.style.clipPath='none';return}const q=forma(o,e.j),pt=pte(e),a=pt(q.x0,0),b=pt(q.x1,0),u=pt((q.x0+q.x1)/2,q.cima),d=pt((q.x0+q.x1)/2,q.baixo),n=v=>v.map(k=>k.toFixed(1)).join(' ');el.style.clipPath=`path("M${n(a)} Q${n(u)} ${n(b)} Q${n(d)} ${n(a)}Z")`}
 /* neon: linha da palpebra e pestanas; leque = fios por ponto */
-function neon(x,P,o,leque,esc,al){const q=forma(Math.min(o,.5)),mx=(q.x0+q.x1)/2,bz=t=>{const u=1-t;return[u*u*q.x0+2*u*t*mx+t*t*q.x1,2*u*t*q.cima]};x.save();x.globalAlpha=al;x.lineCap='round';x.strokeStyle='#fff';x.shadowColor='rgba(196,214,255,.95)';
+function neon(x,P,q,ab,leque,esc,al){const mx=(q.x0+q.x1)/2,bz=t=>{const u=1-t;return[u*u*q.x0+2*u*t*mx+t*t*q.x1,2*u*t*q.cima]};x.save();x.globalAlpha=al;x.lineCap='round';x.strokeStyle='#fff';x.shadowColor='rgba(196,214,255,.95)';
  const tr=(fn,w,b)=>{x.lineWidth=w*esc;x.shadowBlur=b*esc;x.beginPath();fn();x.stroke()};
  const linha=()=>{for(let k=0;k<=40;k++){const p=P(...bz(k/40));k?x.lineTo(...p):x.moveTo(...p)}};
- const N=leque>1?17:25,ab=S(F(o,0,.4)),fios=()=>{for(let k=0;k<N;k++){const t=.05+.91*k/(N-1),b=bz(t),L=(.62+.75*Math.pow(t,1.3))*(1-.25*(k%3===1)),lado=(t-.46);
+ const N=leque>1?17:25,fios=()=>{for(let k=0;k<N;k++){const t=.05+.91*k/(N-1),b=bz(t),L=(.62+.75*Math.pow(t,1.3))*(1-.25*(k%3===1)),lado=(t-.46);
    for(let j=0;j<leque;j++){const ab2=(j-(leque-1)/2)*.13,an=M(Math.PI/2-lado*1.15,-Math.PI/2+lado*1.7,ab)+ab2,e=[b[0]+Math.cos(an)*L,b[1]+Math.sin(an)*L],m=[b[0]+Math.cos(an)*L*.5-.1*L,b[1]+Math.sin(an)*L*.55+(ab<.5?.12:-.06)*L];const A=P(...b),C=P(...m),D=P(...e);x.moveTo(...A);x.quadraticCurveTo(...C,...D)}}};
  tr(linha,5,26);tr(linha,2.6,6);tr(fios,1.7,14);x.restore()}
 mede();addEventListener('resize',mede);addEventListener('load',mede);document.fonts.ready.then(mede);new ResizeObserver(mede).observe(fc);
-const leq=[3,1,6,4];let abre=0,limpo=0;gsap.to({v:0},{v:1,duration:2.2,delay:.35,ease:'power2.inOut',onUpdate(){abre=this.targets()[0].v}});
+const leq=[3,1,5];let abre=0,limpo=0;gsap.to({v:0},{v:1,duration:2.2,delay:.35,ease:'power2.inOut',onUpdate(){abre=this.targets()[0].v}});
 const ela=$('#letycia'),pi=$('.ela img'),fita=$('.fita path'),lam=$('.lami'),hen=$('.henna'),cli=$('.cli img'),est=$('#estilos'),rod=$('footer');const ve=e=>{const q=e.getBoundingClientRect();return q.top<innerHeight&&q.bottom>0?q:0},pr=q=>B.lim((innerHeight-q.top)/(innerHeight+q.height));
 B.cada(()=>{let q;const VH=innerHeight,cel=innerWidth<=760;
  if(ve(topo)){const g=B.progresso(topo)*(K-1+.4),i=Math.min(K-1,Math.floor(g)),f=i===K-1?0:g-i,troca=f>=.56,v=troca?i+1:i;
   let o=f<.56?1-S(F(f,.3,.54)):S(F(f,.58,.88));if(abre<1)o=Math.min(o,abre);
-  ol.forEach((e,k)=>{const vis=k===v;e.p.style.visibility=vis&&o>.002?'visible':'hidden';if(vis){corta(e.p,o);const d=(g-k)+.44;e.i.style.transformOrigin='50% 50%';e.i.style.transform=`translate3d(${(B.px*-9).toFixed(1)}px,${(B.py*-6).toFixed(1)}px,0) scale(${(1+.07*B.lim(d,0,1.2)).toFixed(4)})`}
+  ol.forEach((e,k)=>{const vis=k===v;e.p.style.visibility=vis&&o>.002?'visible':'hidden';if(vis){corta(e,o);const d=(g-k)+.44;e.i.style.transformOrigin=e.j?'50% 50%':'100% 40%';e.i.style.transform=`translate3d(${(B.px*-9).toFixed(1)}px,${(B.py*-6).toFixed(1)}px,0) scale(${(.975+.025*B.lim(d,0,1)).toFixed(4)})`}
    const t=k===i?(1-F(f,.26,.42))*(i?1:F(abre,.45,.9)):k===i+1?F(f,.7,.9):0;e.f.style.visibility=t>0?'visible':'hidden';e.f.style.opacity=t;e.t.style.transform=`translate3d(0,${k===i?-F(f,.26,.42)*36:(1-S(t))*60}px,0)`});
   cab.style.opacity=1-F(g,.1,.26);cab.style.visibility=g<.26?'visible':'hidden';
-  const al=1-F(o,.2,.44),ch=o.toFixed(3)+v;if(al>0){if(ch!==ant){nx.setTransform(dp,0,0,dp,0,0);nx.clearRect(0,0,W,H);neon(nx,pt,o,leq[v],Math.max(.7,r/110),al);ant=ch;limpo=0}}else if(!limpo){nx.setTransform(1,0,0,1,0,0);nx.clearRect(0,0,nc.width,nc.height);limpo=1;ant=-1}}
+  const jn=ol[v].j,al=jn?1:1-F(o,.2,.44),ch=o.toFixed(3)+v;if(al>0){if(ch!==ant){nx.setTransform(dp,0,0,dp,0,0);nx.clearRect(0,0,W,H);neon(nx,pte(ol[v]),forma(jn?o:Math.min(o,.5),jn),jn?S(F(o,0,.7)):S(F(o,0,.4)),leq[v],Math.max(.7,ol[v].r/95),al);ant=ch;limpo=0}}else if(!limpo){nx.setTransform(1,0,0,1,0,0);nx.clearRect(0,0,nc.width,nc.height);limpo=1;ant=-1}}
  if(!prep&&est.getBoundingClientRect().top<VH*2){prep=1;fo.forEach(i=>i.loading='eager')}
  if(ve(est)&&performance.now()>preso){const alvo=cel?VH*.62:VH*.5;let m=null,md=1e9;li.forEach(l=>{const z=l.getBoundingClientRect(),d=Math.abs(z.top+z.height/2-alvo);if(d<md){md=d;m=l}});mostra(m.dataset.v)}
  if(q=ve(lam))lam.firstElementChild.style.transform=`translate3d(0,${-pr(q)*10}%,0)`;
  if(q=ve(hen))hen.style.transform=`translate3d(0,${(.5-pr(q))*(cel?24:90)}px,0)`;
  if(q=ve(ela)){const p=pr(q);fita.style.setProperty('--d',(1-S(F(p,.12,.56))).toFixed(4));pi.style.transform=`translate3d(${B.px*-6}px,0,0) scale(${(1.06-.06*F(p,.1,.6)).toFixed(4)})`;pi.style.transformOrigin='50% 100%'}
  if(q=ve(cli))cli.style.transform=`translate3d(0,${(.5-pr(q))*(cel?20:70)}px,0)`;
- if(q=ve(fc)){const o=(1-S(F(q.top,VH*.35,VH*.86)))*0+S(F(q.top,VH*.5,VH*.98))*.3,w=fc.clientWidth,h=fc.clientHeight,u=Math.min(w/6.9,h/2.5);fx.setTransform(dp,0,0,dp,0,0);fx.clearRect(0,0,w,h);neon(fx,(x,y)=>[w/2+x*u*(w/u/7.2),h*.3+y*u*.72],o,3,cel?.6:1.1,1)}
+ if(q=ve(fc)){const o=(1-S(F(q.top,VH*.35,VH*.86)))*0+S(F(q.top,VH*.5,VH*.98))*.3,w=fc.clientWidth,h=fc.clientHeight,u=Math.min(w/6.9,h/2.5);fx.setTransform(dp,0,0,dp,0,0);fx.clearRect(0,0,w,h);neon(fx,(x,y)=>[w/2+x*u*(w/u/7.2),h*.3+y*u*.72],forma(o),S(F(o,0,.4)),3,cel?.6:1.1,1)}
 });
 })();
 </script>
